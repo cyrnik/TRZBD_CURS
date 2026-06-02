@@ -1,0 +1,93 @@
+﻿@model TEST_TRPO.Models.Policy
+
+@{
+    ViewData["Title"] = "Создание полиса";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">➕ Создание полиса</h2>
+        <p class="page-subtitle">Заполните форму для создания нового полиса</p>
+    </div>
+</div>
+
+<div class="form-card">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="form-section">
+            <div class="form-section-title">📄 Основная информация</div>
+            
+            <div class="form-group">
+                <label asp-for="PolicyNumber" class="control-label">Номер полиса</label>
+                <input asp-for="PolicyNumber" class="form-control" placeholder="Например: POL-2024-001" />
+                <span asp-validation-for="PolicyNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="InsuranceSum" class="control-label">Страховая сумма (₽)</label>
+                <input asp-for="InsuranceSum" type="text" class="form-control" data-val="false" placeholder="1500000,00" />
+                <span asp-validation-for="InsuranceSum" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">📅 Период действия</div>
+            
+            <div class="form-group">
+                <label asp-for="ConclusionDate" class="control-label">Дата заключения</label>
+                <input asp-for="ConclusionDate" type="date" class="form-control" />
+                <span asp-validation-for="ConclusionDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="StartDate" class="control-label">Дата начала</label>
+                <input asp-for="StartDate" type="date" class="form-control" />
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="EndDate" class="control-label">Дата окончания</label>
+                <input asp-for="EndDate" type="date" class="form-control" />
+                <span asp-validation-for="EndDate" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">👥 Участники</div>
+            
+            <div class="form-group">
+                <label asp-for="ClientId" class="control-label">Клиент</label>
+                <select asp-for="ClientId" class="form-control" asp-items="ViewBag.ClientId">
+                    <option value="">— Выберите клиента —</option>
+                </select>
+                <span asp-validation-for="ClientId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="UserId" class="control-label">Страховой агент</label>
+                <select asp-for="UserId" class="form-control" asp-items="ViewBag.UserId">
+                    <option value="">— Выберите агента —</option>
+                </select>
+                <span asp-validation-for="UserId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PolicyTypeId" class="control-label">Тип полиса</label>
+                <select asp-for="PolicyTypeId" class="form-control" asp-items="ViewBag.PolicyTypeId">
+                    <option value="">— Выберите тип —</option>
+                </select>
+                <span asp-validation-for="PolicyTypeId" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2" style="margin-top: 30px;">
+            <input type="submit" value="✅ Создать полис" class="btn btn-success" />
+            <a asp-action="Index" class="btn btn-secondary">← Назад к списку</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

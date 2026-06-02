@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Вход";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход - Страховая компания</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Вход</h1>
+                <p>Страховая компания</p>
+            </div>
+
+            <form asp-controller="Account" asp-action="Login" method="post" class="login-form">
+                <input name="login" type="text" class="login-input" placeholder="Введите логин" required />
+                <input name="password" type="password" class="login-input" placeholder="Введите пароль" required />
+                
+                @if (ViewBag.Error != null)
+                {
+                    <div class="login-error">@ViewBag.Error</div>
+                }
+
+                <button type="submit" class="login-btn">Вход</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

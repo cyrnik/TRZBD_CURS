@@ -1,0 +1,89 @@
+﻿@model IEnumerable<TEST_TRPO.Models.Contract>
+
+@{
+    ViewData["Title"] = "Договоры";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">📄 Договоры</h2>
+        <p class="page-subtitle">Управление договорами</p>
+    </div>
+</div>
+
+<!-- Вкладки -->
+<ul class="nav nav-tabs mb-4" id="contractsTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="list-tab" data-bs-toggle="tab" data-bs-target="#list" type="button" role="tab">
+            📋 Список
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="stats-tab" data-bs-toggle="tab" data-bs-target="#stats" type="button" role="tab">
+            📊 Статистика
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content" id="contractsTabContent">
+    <!-- Вкладка: Список -->
+    <div class="tab-pane fade show active" id="list" role="tabpanel">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Все договоры</h5>
+            <div class="d-flex gap-2">
+                <a asp-controller="Export" asp-action="ContractsExcel" class="btn btn-success">📊 Excel</a>
+                <a asp-action="Create" class="btn btn-primary">➕ Создать договор</a>
+            </div>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+        }
+
+        <div class="table-card">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Номер договора</th>
+                        <th>Дата подписания</th>
+                        <th>Полис</th>
+                        <th>Шаблон</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong style="color: var(--primary-green);">@Html.DisplayFor(modelItem => item.ContractNumber)</strong></td>
+                            <td>@item.SigningDate?.ToString("dd.MM.yyyy") ?? "—"</td>
+                            <td>@Html.DisplayFor(modelItem => item.Policy.PolicyNumber)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Template.TemplateName)</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a asp-action="Edit" asp-route-id="@item.ContractId" class="btn btn-sm btn-warning">✏️</a>
+                                    <a asp-action="Details" asp-route-id="@item.ContractId" class="btn btn-sm btn-secondary">👁️</a>
+                                    <a asp-action="Delete" asp-route-id="@item.ContractId" class="btn btn-sm btn-danger">🗑️</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Вкладка: Статистика -->
+    <div class="tab-pane fade" id="stats" role="tabpanel">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon green">📄</div>
+                <div>
+                    <div class="stat-value">@Model.Count()</div>
+                    <div class="stat-label">Всего договоров</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

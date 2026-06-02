@@ -1,0 +1,118 @@
+@{
+    ViewData["Title"] = "Экспорт отчетов";
+    var userRole = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "";
+    var allowed = TEST_TRPO.Utilities.RolePermissions.Permissions.TryGetValue(userRole, out var controllers) ? controllers : Array.Empty<string>();
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">📊 Экспорт отчетов</h2>
+        <p class="page-subtitle">Выгрузка данных в Excel и PDF</p>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">← На главную</a>
+</div>
+
+<div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+    @if (allowed.Contains("Clients"))
+    {
+        <div class="export-card">
+            <div class="export-icon">👥</div>
+            <h3>Клиентская база</h3>
+            <p>Экспорт списка клиентов</p>
+            <div class="export-buttons">
+                <a asp-controller="Export" asp-action="ClientsExcel" class="btn btn-success btn-sm">📊 Excel</a>
+                <a asp-controller="Export" asp-action="ClientsPdf" class="btn btn-danger btn-sm">📄 PDF</a>
+            </div>
+        </div>
+    }
+
+    @if (allowed.Contains("Policies"))
+    {
+        <div class="export-card">
+            <div class="export-icon">📋</div>
+            <h3>Полисы</h3>
+            <p>Экспорт с фильтрацией по периоду и клиенту</p>
+            <div class="export-buttons">
+                <a asp-controller="Export" asp-action="PoliciesExcel" class="btn btn-success btn-sm">📊 Excel</a>
+                <a asp-controller="Export" asp-action="PdfOptions" asp-route-type="policies" class="btn btn-danger btn-sm">📄 PDF</a>
+            </div>
+        </div>
+    }
+
+    @if (allowed.Contains("Contracts"))
+    {
+        <div class="export-card">
+            <div class="export-icon">📄</div>
+            <h3>Договоры</h3>
+            <p>Экспорт с фильтрацией по периоду</p>
+            <div class="export-buttons">
+                <a asp-controller="Export" asp-action="ContractsExcel" class="btn btn-success btn-sm">📊 Excel</a>
+                <a asp-controller="Export" asp-action="PdfOptions" asp-route-type="contracts" class="btn btn-danger btn-sm">📄 PDF</a>
+            </div>
+        </div>
+    }
+
+    @if (allowed.Contains("FinancialTransactions"))
+    {
+        <div class="export-card">
+            <div class="export-icon">💰</div>
+            <h3>Финансовые отчеты</h3>
+            <p>Экспорт с фильтрацией по периоду</p>
+            <div class="export-buttons">
+                <a asp-controller="Export" asp-action="TransactionsExcel" class="btn btn-success btn-sm">📊 Excel</a>
+                <a asp-controller="Export" asp-action="PdfOptions" asp-route-type="transactions" class="btn btn-danger btn-sm">📄 PDF</a>
+            </div>
+        </div>
+    }
+
+    @if (allowed.Contains("Users"))
+    {
+        <div class="export-card">
+            <div class="export-icon">👤</div>
+            <h3>Пользователи</h3>
+            <p>Экспорт списка пользователей</p>
+            <div class="export-buttons">
+                <a asp-controller="Export" asp-action="UsersExcel" class="btn btn-success btn-sm">📊 Excel</a>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .export-card {
+        background: var(--text-white);
+        border-radius: var(--radius-lg);
+        padding: 30px;
+        box-shadow: var(--shadow-md);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .export-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .export-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .export-card h3 {
+        color: var(--primary-green);
+        font-size: 1.2rem;
+        margin: 0 0 8px 0;
+    }
+
+    .export-card p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin: 0 0 20px 0;
+    }
+
+    .export-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+</style>

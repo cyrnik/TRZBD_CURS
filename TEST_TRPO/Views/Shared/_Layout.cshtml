@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Страховая компания</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TEST_TRPO.styles.css" asp-append-version="true" />
+</head>
+<body>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="app-layout">
+            <!-- Боковое меню -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h4 class="sidebar-brand">Страховая<br>компания</h4>
+                    <div class="user-role-badge">
+                        @{
+                            var role = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "";
+                        }
+                        <span>@role</span>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    @{
+                        var permissions = TEST_TRPO.Utilities.RolePermissions.Permissions;
+                        var userRole = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "";
+                        var allowedControllers = permissions.TryGetValue(userRole, out var controllers) ? controllers : Array.Empty<string>();
+                    }
+
+                    @if (allowedControllers.Contains("Policies"))
+                    {
+                        <a asp-controller="Policies" asp-action="Index" class="nav-btn">📋 Оформление полиса</a>
+                    }
+                    @if (allowedControllers.Contains("PolicyTypes"))
+                    {
+                        <a asp-controller="PolicyTypes" asp-action="Index" class="nav-btn">📑 Типы полисов</a>
+                    }
+                    @if (allowedControllers.Contains("Clients"))
+                    {
+                        <a asp-controller="Clients" asp-action="Index" class="nav-btn">👥 Клиентская база</a>
+                    }
+                    @if (allowedControllers.Contains("FinancialTransactions"))
+                    {
+                        <a asp-controller="FinancialTransactions" asp-action="Index" class="nav-btn">💰 Финансовые отчеты</a>
+                    }
+                    @if (allowedControllers.Contains("Contracts"))
+                    {
+                        <a asp-controller="Contracts" asp-action="Index" class="nav-btn">📄 Договоры</a>
+                    }
+                    @if (allowedControllers.Contains("Templates"))
+                    {
+                        <a asp-controller="Templates" asp-action="Index" class="nav-btn">📑 Шаблоны</a>
+                    }
+                    @if (allowedControllers.Contains("InsuranceEvents"))
+                    {
+                        <a asp-controller="InsuranceEvents" asp-action="Index" class="nav-btn">⚠️ Отчеты для аналитики</a>
+                    }
+                    @if (allowedControllers.Contains("Users"))
+                    {
+                        <a asp-controller="Users" asp-action="Index" class="nav-btn">👤 Учетные записи</a>
+                    }
+                    @if (allowedControllers.Contains("Roles"))
+                    {
+                        <a asp-controller="Roles" asp-action="Index" class="nav-btn">🔐 Роли и права</a>
+                    }
+                </nav>
+                <div class="sidebar-footer">
+                    <a asp-controller="Export" asp-action="Index" class="nav-btn">📊 Экспорт отчетов</a>
+                    <a asp-controller="Account" asp-action="Logout" class="nav-btn logout">🚪 Выход</a>
+                </div>
+            </aside>
+
+            <!-- Основной контент -->
+            <div class="main-content">
+                <!-- Верхняя панель -->
+                <header class="top-bar">
+                    <span class="user-name">@User.Identity.Name</span>
+                </header>
+
+                <!-- Контент страницы -->
+                <main class="page-content">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    }
+    else
+    {
+        <main role="main">
+            @RenderBody()
+        </main>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

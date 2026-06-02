@@ -1,0 +1,82 @@
+﻿@model IEnumerable<TEST_TRPO.Models.Policy>
+
+@{
+    ViewData["Title"] = "Полисы";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">📋 Полисы</h2>
+        <p class="page-subtitle">Управление страховыми полисами</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-controller="Export" asp-action="PoliciesExcel" class="btn btn-success">📊 Excel</a>
+        <a asp-controller="Export" asp-action="PoliciesPdf" class="btn btn-danger">📄 PDF</a>
+        <a asp-action="Create" class="btn btn-primary">
+            <span>➕</span> Создать полис
+        </a>
+    </div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="table-card">
+    <div class="table-header">
+        <h3>Список полисов</h3>
+        <span class="text-muted">@Model.Count() записей</span>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Номер полиса</th>
+                <th>Дата заключения</th>
+                <th>Период действия</th>
+                <th>Страховая сумма</th>
+                <th>Клиент</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <strong style="color: var(--primary-green);">@Html.DisplayFor(modelItem => item.PolicyNumber)</strong>
+                    </td>
+                    <td>@item.ConclusionDate?.ToString("dd.MM.yyyy") ?? "—"</td>
+                    <td>
+                        @if (item.EndDate != null)
+                        {
+                            <span class="badge-status badge-active">
+                                @item.StartDate.ToString("dd.MM.yyyy") — @item.EndDate.Value.ToString("dd.MM.yyyy")
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">@item.StartDate.ToString("dd.MM.yyyy") — н.в.</span>
+                        }
+                    </td>
+                    <td>
+                        <strong>@string.Format("{0:0.00}", item.InsuranceSum) ₽</strong>
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.Client.FullName)</td>
+                    <td>
+                        <div class="action-buttons">
+                            <a asp-action="Edit" asp-route-id="@item.PolicyId" class="btn btn-sm btn-warning" title="Редактировать">✏️</a>
+                            <a asp-action="Details" asp-route-id="@item.PolicyId" class="btn btn-sm btn-secondary" title="Подробнее">👁️</a>
+                            <a asp-action="Delete" asp-route-id="@item.PolicyId" class="btn btn-sm btn-danger" title="Удалить">🗑️</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+S

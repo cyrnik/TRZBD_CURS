@@ -1,0 +1,72 @@
+﻿@model IEnumerable<TEST_TRPO.Models.Client>
+
+@{
+    ViewData["Title"] = "Клиенты";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">👥 Клиенты</h2>
+        <p class="page-subtitle">Управление клиентской базой</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-controller="Export" asp-action="ClientsExcel" class="btn btn-success">📊 Excel</a>
+        <a asp-controller="Export" asp-action="ClientsPdf" class="btn btn-danger">📄 PDF</a>
+        <a asp-action="Create" class="btn btn-primary">➕ Добавить клиента</a>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon green">👥</div>
+        <div>
+            <div class="stat-value">@Model.Count()</div>
+            <div class="stat-label">Всего клиентов</div>
+        </div>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-header">
+        <h3>Список клиентов</h3>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ФИО</th>
+                <th>Паспорт</th>
+                <th>Телефон</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <strong style="color: var(--primary-green);">@Html.DisplayFor(modelItem => item.FullName)</strong>
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.Pasport)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Phone)</td>
+                    <td>
+                        <div class="action-buttons">
+                            <a asp-action="Edit" asp-route-id="@item.ClientId" class="btn btn-sm btn-warning" title="Редактировать">✏️</a>
+                            <a asp-action="Details" asp-route-id="@item.ClientId" class="btn btn-sm btn-secondary" title="Подробнее">👁️</a>
+                            <a asp-action="Delete" asp-route-id="@item.ClientId" class="btn btn-sm btn-danger" title="Удалить">🗑️</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

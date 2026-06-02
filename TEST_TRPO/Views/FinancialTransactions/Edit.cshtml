@@ -1,0 +1,60 @@
+﻿@model TEST_TRPO.Models.FinancialTransaction
+
+@{
+    ViewData["Title"] = "Редактирование операции";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">✏️ Редактирование операции</h2>
+        <p class="page-subtitle">Измените данные финансовой операции</p>
+    </div>
+</div>
+
+<div class="form-card">
+    <form asp-action="Edit">
+        <input type="hidden" asp-for="TransactionId" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="form-section">
+            <div class="form-section-title">💳 Параметры операции</div>
+            
+            <div class="form-group">
+                <label asp-for="TransactionType" class="control-label">Тип операции</label>
+                <select asp-for="TransactionType" class="form-control">
+                    <option value="">— Выберите тип —</option>
+                    <option value="Приход">📈 Приход</option>
+                    <option value="Расход">📉 Расход</option>
+                </select>
+                <span asp-validation-for="TransactionType" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Amount" class="control-label">Сумма (₽)</label>
+                <input asp-for="Amount" type="text" class="form-control" data-val="false" />
+                <span asp-validation-for="Amount" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="TransactionDate" class="control-label">Дата операции</label>
+                <input asp-for="TransactionDate" type="date" class="form-control" />
+                <span asp-validation-for="TransactionDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ContractId" class="control-label">Договор</label>
+                <select asp-for="ContractId" class="form-control" asp-items="ViewBag.ContractId"></select>
+                <span asp-validation-for="ContractId" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2" style="margin-top: 30px;">
+            <input type="submit" value="💾 Сохранить" class="btn btn-success" />
+            <a asp-action="Index" class="btn btn-secondary">← Назад к списку</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
